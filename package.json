@@ -1,0 +1,24 @@
+
+ {
+   "name": "ujp",
+   "version": "1.0.0",
+   "description": "",
+   "main": "index.js",
+   "scripts": {
+    "dev": "npx @tailwindcss/cli -i ./src/input.css -o ./src/output.css --watch",
+    "start": "npx http-server . -c-1"
+   },
+   "keywords": [],
+   "author": "",
+   "license": "ISC",
+   "dependencies": {
+    "flowbite": "^4.0.1",
+     "@tailwindcss/cli": "^4.2.4",
+     "tailwindcss": "^4.2.4"
+   },
+   "devDependencies": {
+     "@iconify/tailwind4": "^1.2.3"
+   }
+ }
+ 
+ 

@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register — Vestisfera</title>
+    <link rel="stylesheet" href="src/output.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@400;500;600&display=swap');
+        body { font-family: 'DM Sans', sans-serif; background:#f8f7f5; }
+        .brand { font-family: 'DM Serif Display', serif; }
+        .social-btn { display:flex;align-items:center;justify-content:center;gap:10px;width:100%;border:1px solid #e5e7eb;border-radius:12px;padding:11px 16px;font-size:14px;font-weight:500;color:#374151;background:#fff;cursor:pointer;transition:background .15s,border-color .15s; }
+        .social-btn:hover { background:#f9fafb;border-color:#d1d5db; }
+        .social-btn img { width:20px;height:20px;flex-shrink:0; }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <div id="navbar-root"></div>
+
+    <main class="flex-grow flex items-center justify-center px-4 py-12">
+        <div class="w-full max-w-md">
+
+            <div class="mb-4">
+                <a href="index.html" class="inline-flex items-center gap-2 text-gray-500 hover:text-gray-800 text-sm transition">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
+                    </svg>
+                    Kembali ke Beranda
+                </a>
+            </div>
+
+            <div class="bg-white rounded-3xl shadow-lg border border-gray-100 p-8 md:p-10">
+
+                <div class="mb-7 text-center">
+                    <h1 class="brand text-3xl text-gray-900 mb-1">Buat Akun</h1>
+                    <p class="text-gray-500 text-sm">Bergabung dengan Vestisfera hari ini</p>
+                </div>
+
+                <div class="space-y-3 mb-5">
+                    <button class="social-btn" onclick="showPopup('Daftar via Google belum tersedia (demo).','info')">
+                        <img src="https://www.svgrepo.com/show/475656/google-color.svg" alt="Google">
+                        <span>Daftar dengan Google</span>
+                    </button>
+                    <button class="social-btn" onclick="showPopup('Daftar via Facebook belum tersedia (demo).','info')">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="#1877f2"><path d="M24 12.073C24 5.405 18.627 0 12 0S0 5.405 0 12.073C0 18.1 4.388 23.094 10.125 24v-8.437H7.078v-3.49h3.047V9.41c0-3.025 1.791-4.697 4.533-4.697 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.93-1.956 1.874v2.25h3.328l-.532 3.49h-2.796V24C19.612 23.094 24 18.1 24 12.073z"/></svg>
+                        <span>Daftar dengan Facebook</span>
+                    </button>
+                </div>
+
+                <div class="flex items-center gap-3 mb-5">
+                    <div class="flex-grow h-px bg-gray-200"></div>
+                    <span class="text-xs text-gray-400 font-medium">atau daftar dengan email</span>
+                    <div class="flex-grow h-px bg-gray-200"></div>
+                </div>
+
+                <div class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1.5">Nama Lengkap</label>
+                        <input id="name" type="text" placeholder="John Doe"
+                            class="w-full px-4 py-3 rounded-xl border border-gray-200 bg-gray-50 text-sm transition"
+                            style="outline:none" onfocus="this.style.borderColor='#b45309';this.style.boxShadow='0 0 0 3px rgba(180,83,9,.1)'" onblur="this.style.borderColor='#e5e7eb';this.style.boxShadow='none'">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1.5">Email</label>
+                        <input id="email" type="email" placeholder="nama@email.com"
+                            class="w-full px-4 py-3 rounded-xl border border-gray-200 bg-gray-50 text-sm transition"
+                            style="outline:none" onfocus="this.style.borderColor='#b45309';this.style.boxShadow='0 0 0 3px rgba(180,83,9,.1)'" onblur="this.style.borderColor='#e5e7eb';this.style.boxShadow='none'">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1.5">Password</label>
+                        <div class="relative">
+                            <input id="password" type="password" placeholder="Min. 6 karakter"
+                                class="w-full px-4 py-3 rounded-xl border border-gray-200 bg-gray-50 text-sm pr-12 transition"
+                                style="outline:none" onfocus="this.style.borderColor='#b45309';this.style.boxShadow='0 0 0 3px rgba(180,83,9,.1)'" onblur="this.style.borderColor='#e5e7eb';this.style.boxShadow='none'">
+                            <button id="togglePw" type="button" class="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 text-lg">👁</button>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1.5">Konfirmasi Password</label>
+                        <input id="confirmPassword" type="password" placeholder="Ulangi password"
+                            class="w-full px-4 py-3 rounded-xl border border-gray-200 bg-gray-50 text-sm transition"
+                            style="outline:none" onfocus="this.style.borderColor='#b45309';this.style.boxShadow='0 0 0 3px rgba(180,83,9,.1)'" onblur="this.style.borderColor='#e5e7eb';this.style.boxShadow='none'">
+                    </div>
+                    <button id="registerBtn" class="w-full bg-gray-900 hover:bg-gray-800 text-white font-semibold py-3.5 rounded-xl transition duration-200">
+                        Daftar
+                    </button>
+                </div>
+
+                <p class="text-center text-sm text-gray-500 mt-6">
+                    Sudah punya akun?
+                    <a href="login.html" class="font-semibold text-amber-700 hover:underline ml-1">Masuk di sini</a>
+                </p>
+            </div>
+
+        </div>
+    </main>
+
+    <script src="js/auth.js"></script>
+    <script>
+        // Mengambil elemen HTML dengan id "navbar-root" dan mengisinya dengan komponen navbar khusus halaman "register"
+        document.getElementById("navbar-root").innerHTML = renderNavbar("register", true);
+
+        // Memeriksa status login; jika fungsi isLoggedIn() bernilai true (user sudah masuk), otomatis dialihkan ke halaman "home.html"
+        if (isLoggedIn()) window.location.href = "home.html";
+
+        // Menambahkan fungsi klik pada elemen "togglePw" (ikon mata) untuk menyembunyikan/memperlihatkan password
+        document.getElementById("togglePw").addEventListener("click", () => {
+            const pw = document.getElementById("password");
+            pw.type = pw.type === "password" ? "text" : "password";
+        });
+
+        // Menambahkan fungsi klik pada tombol registrasi (elemen dengan id "registerBtn")
+        document.getElementById("registerBtn").addEventListener("click", () => {
+            const name = document.getElementById("name").value.trim();
+            const email = document.getElementById("email").value.trim();
+            const pw = document.getElementById("password").value;
+            const confirm = document.getElementById("confirmPassword").value;
+            
+            if (!name || !email || !pw || !confirm) { showPopup("Semua kolom wajib diisi.", "warning"); return; }
+            if (pw.length < 6) { showPopup("Password minimal 6 karakter.", "warning"); return; }
+            if (pw !== confirm) { showPopup("Password dan konfirmasi tidak cocok.", "error"); return; }
+            if (!registerUser(name, email, pw)) { showPopup("Email sudah terdaftar.", "error"); return; }
+            
+            setCurrentUser({ name, email });
+            pushNotif(`Selamat datang di Vestisfera, ${name}! Akun kamu berhasil dibuat 🎉`, "success");
+            showPopup(`Akun berhasil dibuat! Selamat datang, ${name} 🎉`, "success");
+            
+            setTimeout(() => { window.location.href = "login.html"; }, 1200);
+        });
+
+        // Menambahkan pendengar event keyboard di seluruh halaman dokumen
+        document.addEventListener("keydown", e => { if (e.key === "Enter") document.getElementById("registerBtn").click(); });
+    </script>
+</body>
+</html>
